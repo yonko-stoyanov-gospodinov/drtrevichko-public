@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor Trevichko: speaker notes</title>
+<style>
+/* A4 speaker-notes handout. Fonts and mascot from this folder (assets/), no network.
+   Values follow tokens.css at the A4 scale in brand.md (slide px ÷ 3.2). Reads in black and white. */
+@font-face {
+  font-family: "Unbounded"; font-style: normal; font-display: block; font-weight: 200 900;
+  src: url("fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rubik"; font-style: normal; font-display: block; font-weight: 300 900;
+  src: url("fonts/rubik-latin-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/rubik-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caveat"; font-style: normal; font-display: block; font-weight: 400 700;
+  src: url("fonts/caveat-latin-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/caveat-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  --c-paper: #f1f0ec;
+  --c-white: #ffffff;
+  --c-ink: #16301f;
+  --c-ink-muted: #3d5445;
+  --c-water: #1f4fd8;
+  --c-mint: #e3f5dc;
+  --c-sun: #ffcf3a;
+  --c-cream: #f4f3ee;
+  --c-line-soft: #9db0a2;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Rubik", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --fw-body: 400; --fw-medium: 500; --fw-bold: 600; --fw-display: 800; --fw-hand: 600;
+  --track-display: -0.03em;
+  /* A4 type scale */
+  --fs-small: 8.5pt; --lh-small: 1.35;
+  --fs-body: 10pt;   --lh-body: 1.5;
+  --fs-hand: 13pt;   --lh-hand: 1.15;
+  --fs-lead: 12pt;   --lh-lead: 1.25;
+  --fs-h1: 19pt;     --lh-h1: 1.1;
+  /* spacing */
+  --s-1: 1mm; --s-2: 2mm; --s-3: 3.5mm; --s-4: 5mm; --s-5: 8mm;
+  /* radii, outline, shadow */
+  --r-sm: 2mm; --r-lg: 4mm; --r-pill: 999px;
+  --outline: 0.5mm;
+  --sh-sticker: 0.8mm 0.8mm 0 var(--c-ink);
+}
+@page { size: A4 portrait; margin: 13mm 14mm 14mm; }
+* { box-sizing: border-box; }
+html { background: var(--c-paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0 auto;
+  max-width: 210mm;
+  padding: 13mm 14mm;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-body);
+}
+@media print {
+  html { background: var(--c-white); }
+  body { max-width: none; padding: 0; }
+}
+h1, h2, p, ol, table { margin: 0; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--c-ink-muted); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+kbd {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-small);
+  display: inline-block;
+  min-width: 5.5mm;
+  padding: 0 var(--s-1);
+  text-align: center;
+  border: var(--outline) solid var(--c-ink);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+}
+
+/* Header */
+.top {
+  display: grid;
+  grid-template-columns: 30mm 1fr;
+  gap: var(--s-4);
+  align-items: center;
+  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-4);
+  border-bottom: var(--outline) solid var(--c-ink);
+}
+.spot {
+  width: 30mm; height: 30mm;
+  border-radius: var(--r-pill);
+  background: var(--c-mint);
+  border: var(--outline) solid var(--c-ink);
+  display: grid; place-items: center;
+}
+.spot img { display: block; height: 25mm; width: auto; aspect-ratio: 320 / 432; object-fit: contain; }
+.top-text { display: grid; gap: var(--s-2); }
+.total {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  padding: var(--s-1) var(--s-3);
+  border: var(--outline) solid var(--c-ink);
+  border-radius: var(--r-pill);
+  background: var(--c-sun);
+}
+.howto { display: grid; gap: var(--s-1); }
+
+/* One block per slide */
+.slides { display: grid; gap: var(--s-3); }
+.slide {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border: var(--outline) solid var(--c-ink);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sticker);
+  background: var(--c-white);
+}
+.slide-head { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-3); align-items: center; }
+.no {
+  width: 8mm; height: 8mm;
+  border-radius: var(--r-pill);
+  background: var(--c-ink);
+  color: var(--c-cream);
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-body);
+  line-height: 1;
+}
+.slide-head .small { display: block; margin-top: 0.4mm; }
+.range {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body);
+  padding: 0.6mm var(--s-3);
+  border: var(--outline) solid var(--c-ink);
+  border-radius: var(--r-pill);
+}
+.script { display: grid; gap: var(--s-2); }
+.cue {
+  font-family: var(--font-hand);
+  font-weight: var(--fw-hand);
+  font-size: var(--fs-hand);
+  line-height: var(--lh-hand);
+  color: var(--c-water);
+}
+.cue + .small { margin-top: calc(var(--s-1) * -1); }
+.sheet { list-style: none; padding: 0; display: grid; gap: var(--s-1); }
+.sheet li { display: grid; grid-template-columns: 22mm 1fr; gap: var(--s-3); }
+.sheet .num { font-weight: var(--fw-bold); }
+.sheet b { font-weight: var(--fw-bold); }
+.fallback {
+  padding: var(--s-2) var(--s-3);
+  border: var(--outline) dashed var(--c-ink);
+  border-radius: var(--r-sm);
+}
+.meta { padding-top: var(--s-2); border-top: 0.25mm solid var(--c-line-soft); }
+.meta b { color: var(--c-ink); font-weight: var(--fw-medium); }
+
+/* Timing table */
+.timing { break-inside: avoid; page-break-inside: avoid; display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: var(--lh-small); }
+th, td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 0.25mm solid var(--c-line-soft); }
+th { font-weight: var(--fw-bold); color: var(--c-ink-muted); border-bottom: var(--outline) solid var(--c-ink); }
+td.r, th.r { text-align: right; }
+tfoot td { font-weight: var(--fw-bold); border-top: var(--outline) solid var(--c-ink); border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="spot"><img src="mascot/well.svg" alt="Doctor Trevichko, healthy" width="320" height="432"></div>
+  <div class="top-text">
+    <h1>Doctor Trevichko: speaker notes</h1>
+    <p class="total num">Total 10:00 · 11 slides</p>
+    <div class="howto">
+      <p><b>Presenter view.</b> Open the deck’s index.html. Press <kbd>N</kbd> to show or hide these notes beside the slide, and <kbd>T</kbd> to start or pause the 10:00 timer (<kbd>Shift</kbd>+<kbd>T</kbd> resets it). Arrow keys change slides.</p>
+      <p class="small">Every script below is word for word the one in the deck. Pace is checked at about 130 words per minute.</p>
+    </div>
+  </div>
+</header>
+
+<main class="slides">
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">1</span>
+      <div><h2>Title</h2><span class="small">On screen: “A plant doctor in your pocket.” · “Created with worca”</span></div>
+      <span class="range num">0:00–0:15</span>
+    </div>
+    <div class="script">
+      <p>Who here has a houseplant at home they cannot name? Hands up. We have been there too. Meet Doctor Trevichko — a plant doctor in your pocket. We created it with worca.</p>
+    </div>
+    <p class="meta small"><b>31 words</b> · 124 wpm over 15 s · needs about 14 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">2</span>
+      <div><h2>Promo video</h2><span class="small">On screen: “Snap it. Get the prescription.”</span></div>
+      <span class="range num">0:15–0:50</span>
+    </div>
+    <div class="script">
+      <p>Watch first.</p>
+      <p class="cue">[play the video, 29 s]</p>
+      <p class="small">Click the video or press Space. It runs 29 seconds, with sound.</p>
+      <p>That’s what we fix: guessing what you grow, and whether it’s safe.</p>
+    </div>
+    <p class="meta small"><b>14 spoken words</b> · 24 wpm over 35 s · about 6 s of talk + 29 s of video</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">3</span>
+      <div><h2>Solution: 3 modes</h2><span class="small">On screen: “Snap it. Treat it. Gift it.”</span></div>
+      <span class="range num">0:50–1:30</span>
+    </div>
+    <div class="script">
+      <p>So what do we build? One installable web app, a PWA, in Bulgarian and English, with light and dark themes, and three modes. Identify and Care takes one to three photos and returns the genus, the common name, a confidence level and a plain-language care guide, with toxicity for kids and pets always first. Check Illness gives a plant-aware diagnosis with step-by-step, home-safe treatment, such as neem oil or insecticidal soap, and sends you to a professional when unsure. Suggest a Flower is text only.</p>
+    </div>
+    <p class="meta small"><b>85 words</b> · 128 wpm over 40 s · needs about 40 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">4</span>
+      <div><h2>What’s different</h2><span class="small">On screen: “A doctor, not a search engine.”</span></div>
+      <span class="range num">1:30–2:10</span>
+    </div>
+    <div class="script">
+      <p>What makes it different? Toxicity always comes first, as a warning. An illness result is a doctor’s prescription with a stamp, and Doctor Trevichko stays wilted until every step is ticked, then he recovers. It knows the culture: in Bulgaria chrysanthemums are for graves, so a flower suggestion is always an odd number, with nothing funeral-related. And answers are generated directly in English or Bulgarian, not translated.</p>
+    </div>
+    <p class="meta small"><b>67 words</b> · 100 wpm over 40 s · needs about 31 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">5</span>
+      <div><h2>LIVE DEMO</h2><span class="small">On screen: “Let’s treat a plant, live.”</span></div>
+      <span class="range num">2:10–5:40</span>
+    </div>
+    <div class="script">
+      <p>Enough slides — let’s meet the doctor. We’re switching to the app now, and we’ll treat a plant together, live.</p>
+      <p class="cue">Run-sheet.</p>
+      <ol class="sheet">
+        <li><span class="num">2:10–3:05</span><span><b>Identify a plant.</b> We upload a photo. We point at the toxicity warning, which is shown first, then the confidence and the care guide.</span></li>
+        <li><span class="num">3:05–4:10</span><span><b>Check an illness.</b> We show the prescription with its stamp and the wilted mascot, then tick each step until he recovers.</span></li>
+        <li><span class="num">4:10–5:05</span><span><b>Suggest a flower in Bulgarian.</b> We point out the odd number of flowers, and that no funeral flowers are suggested.</span></li>
+        <li><span class="num">5:05–5:30</span><span><b>Switch the language,</b> and the theme.</span></li>
+        <li><span class="num">5:30–5:40</span><span><b>Return to the deck.</b></span></li>
+      </ol>
+      <p class="fallback"><b>Fallback:</b> if Wi-Fi fails, we replay the promo video from slide 2, or open the backup screenshots, and narrate the same four steps.</p>
+    </div>
+    <p class="meta small"><b>133 words</b> of notes (19 spoken before the switch) · 38 wpm over 3:30 · the live demo fills the rest</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">6</span>
+      <div><h2>Architecture</h2><span class="small">On screen: “Architecture”</span></div>
+      <span class="range num">5:40–6:25</span>
+    </div>
+    <div class="script">
+      <p>The app is a React and Vite PWA on Azure Static Web Apps. Its functions cut a request at 45 seconds, so AI calls go to a separate Function App, our AI proxy. It calls Anthropic Claude vision and checks every reply against a JSON schema. The model is one app setting: Haiku by default for speed and cost, Sonnet or Opus without code changes. A ViT classifier on Container Apps gives only a genus hint. It knows 47 houseplants but is confidently wrong outside them. A session counter in Table Storage limits usage.</p>
+    </div>
+    <p class="meta small"><b>94 words</b> · 125 wpm over 45 s · needs about 44 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">7</span>
+      <div><h2>How we built it</h2><span class="small">On screen: “From spec to a working app in an hour.”</span></div>
+      <span class="range num">6:25–7:05</span>
+    </div>
+    <div class="script">
+      <p>How did we build it? We started from a detailed specification: a spec, a plan and a task list, written with speckit. We gave that specification to worca and asked it to generate a workflow. Then each phase of the task list became a worca run that planned, implemented and reviewed the change, and opened a pull request. Four runs on the morning of December sixteenth, about an hour, and we had a first working app.</p>
+    </div>
+    <p class="meta small"><b>76 words</b> · 114 wpm over 40 s · needs about 36 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">8</span>
+      <div><h2>Kept improving</h2><span class="small">On screen: “Then we kept improving it.”</span></div>
+      <span class="range num">7:05–7:45</span>
+    </div>
+    <div class="script">
+      <p>After the first version, we kept improving it, the same day. Some passes were worca runs, some were our own edits. It went live on Azure with auto-deploy. It got the doctor’s look and his prescriptions. The illness check learned the plant’s genus first. A classifier gives a genus hint. Flowers got a price and a picture. And CI checks every pull request. In total, nineteen worca runs and nineteen hand commits, all in one day.</p>
+    </div>
+    <p class="meta small"><b>76 words</b> · 114 wpm over 40 s · needs about 36 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">9</span>
+      <div><h2>Responsible AI</h2><span class="small">On screen: “Doctor’s orders: no photos kept.”</span></div>
+      <span class="range num">7:45–8:30</span>
+    </div>
+    <div class="script">
+      <p>We guard every AI call. Photos are discarded after processing, and a privacy note tells users so. An access code is checked before any AI call, and it is the main gate. Each session also has a usage limit, tracked in Table Storage. When the AI is unavailable or something goes wrong, the user sees a clear message and can retry. Images that are not plants are rejected. When the model is unsure, it shows candidates and tips for a better photo instead of guessing. For uncertain illness cases, we tell people to see a professional.</p>
+    </div>
+    <p class="meta small"><b>96 words</b> · 128 wpm over 45 s · needs about 45 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">10</span>
+      <div><h2>Impact + next</h2><span class="small">On screen: “Today: safer plants. Next: very Bulgarian.”</span></div>
+      <span class="range num">8:30–9:15</span>
+    </div>
+    <div class="script">
+      <p>Today, any home-plant owner gets a name, care and treatment in plain language. Parents and pet owners see toxicity first. Bulgarian speakers get native answers that respect local customs, installed from the browser. The honest limit: the classifier knows only 47 houseplants. Next, for Bulgaria: a calendar of name days and holidays like Gergyovden, Tsvetnitsa, 8 March and 1 September, with odd-number flower suggestions; a safe-foraging check for toxic look-alikes, such as wild garlic versus lily of the valley; and a garden doctor for peppers, tomatoes and grapes, with local remedies.</p>
+    </div>
+    <p class="meta small"><b>91 words</b> · 121 wpm over 45 s · needs about 42 s at 130 wpm</p>
+  </article>
+
+  <article class="slide">
+    <div class="slide-head">
+      <span class="no">11</span>
+      <div><h2>Close</h2><span class="small">On screen: “Your plants can’t talk. Now they have a doctor.”</span></div>
+      <span class="range num">9:15–10:00</span>
+    </div>
+    <div class="script">
+      <p>So that is Doctor Trevichko. We identify the plant with safety first, so toxicity comes before anything else. We treat it with a prescription you can tick off, step by step. We suggest flowers that respect local custom. And we built it with guardrails, so it admits when it is unsure. Judges, please scan the code on screen and try it on your own plants. Type the access code shown beside it to get in. Thank you, and remember: your plants can’t talk, but now they have a doctor.</p>
+    </div>
+    <p class="meta small"><b>89 words</b> · 119 wpm over 45 s · needs about 42 s at 130 wpm</p>
+  </article>
+
+</main>
+
+<section class="timing">
+  <h2>Timing check at about 130 words per minute</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Slide</th><th>Time range</th><th class="r">Length</th><th class="r">Words</th><th class="r">Needs</th><th>Fits the time</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Title</td><td class="num">0:00–0:15</td><td class="r num">15 s</td><td class="r num">31</td><td class="r num">14 s</td><td>Yes</td></tr>
+      <tr><td class="num">2</td><td>Promo video</td><td class="num">0:15–0:50</td><td class="r num">35 s</td><td class="r num">14</td><td class="r num">6 s + 29 s video</td><td>Yes, tight</td></tr>
+      <tr><td class="num">3</td><td>Solution: 3 modes</td><td class="num">0:50–1:30</td><td class="r num">40 s</td><td class="r num">85</td><td class="r num">40 s</td><td>Yes</td></tr>
+      <tr><td class="num">4</td><td>What’s different</td><td class="num">1:30–2:10</td><td class="r num">40 s</td><td class="r num">67</td><td class="r num">31 s</td><td>Yes</td></tr>
+      <tr><td class="num">5</td><td>LIVE DEMO</td><td class="num">2:10–5:40</td><td class="r num">3:30</td><td class="r num">133</td><td class="r num">run-sheet</td><td>Yes</td></tr>
+      <tr><td class="num">6</td><td>Architecture</td><td class="num">5:40–6:25</td><td class="r num">45 s</td><td class="r num">94</td><td class="r num">44 s</td><td>Yes</td></tr>
+      <tr><td class="num">7</td><td>How we built it</td><td class="num">6:25–7:05</td><td class="r num">40 s</td><td class="r num">76</td><td class="r num">36 s</td><td>Yes</td></tr>
+      <tr><td class="num">8</td><td>Kept improving</td><td class="num">7:05–7:45</td><td class="r num">40 s</td><td class="r num">76</td><td class="r num">36 s</td><td>Yes</td></tr>
+      <tr><td class="num">9</td><td>Responsible AI</td><td class="num">7:45–8:30</td><td class="r num">45 s</td><td class="r num">96</td><td class="r num">45 s</td><td>Yes</td></tr>
+      <tr><td class="num">10</td><td>Impact + next</td><td class="num">8:30–9:15</td><td class="r num">45 s</td><td class="r num">91</td><td class="r num">42 s</td><td>Yes</td></tr>
+      <tr><td class="num">11</td><td>Close</td><td class="num">9:15–10:00</td><td class="r num">45 s</td><td class="r num">89</td><td class="r num">42 s</td><td>Yes</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td></td><td>Total</td><td class="num">0:00–10:00</td><td class="r num">10:00</td><td class="r num">852</td><td></td><td>No slide over</td></tr>
+    </tfoot>
+  </table>
+  <p class="small">The time ranges run back to back and add up to exactly 10:00. No script runs over its range at about 130 words per minute, and four scripts were shortened to fit the new ranges.</p>
+</section>
+
+</body>
+</html>

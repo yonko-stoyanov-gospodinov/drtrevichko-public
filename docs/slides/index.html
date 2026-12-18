@@ -1140,6 +1140,31 @@ aside.notes { display: none !important; }
   text-wrap: nowrap;
 }
 
+[data-section="title"] .title-signature {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-3);
+  width: fit-content;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+}
+
+[data-section="title"] .title-signature-logo {
+  display: block;
+  width: 300px;
+  height: auto;
+  flex: none;
+}
+
+[data-section="title"] .title-signature-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
 [data-section="title"] .mascot-spot {
   width: 600px;
 }
@@ -1501,6 +1526,135 @@ aside.notes { display: none !important; }
 [data-section="architecture"] .doodle-sparkle { left: 1700px; top: 112px; }
 [data-section="architecture"] .doodle-squiggle { left: var(--pad-x); bottom: var(--s-5); }
 </style>
+<style>[data-section="built"] .built-flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+[data-section="built"] .built-node {
+  width: 480px;
+  min-height: 380px;
+  gap: var(--s-3);
+  justify-content: center;
+}
+
+[data-section="built"] .built-node .card-title {
+  text-wrap: balance;
+}
+
+[data-section="built"] .built-logo {
+  display: block;
+  width: 240px;
+  height: auto;
+  flex: none;
+}
+
+[data-section="built"] .built-node.key {
+  box-shadow: var(--sh-2);
+}
+
+[data-section="built"] .built-link {
+  flex: none;
+  width: 96px;
+  height: 36px;
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-section="built"] .built-caption {
+  text-align: center;
+}
+
+[data-section="built"] .doodle-sparkle { left: 1700px; top: 112px; }
+[data-section="built"] .doodle-leaf { left: var(--pad-x); bottom: var(--s-5); }
+</style>
+<style>[data-section="improve"] {
+  gap: var(--s-4);
+}
+
+[data-section="improve"] .improve-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-section="improve"] .improve-line {
+  position: relative;
+  width: 1180px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-left: 72px;
+}
+
+[data-section="improve"] .improve-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 100%;
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-section="improve"] .improve-link path {
+  vector-effect: non-scaling-stroke;
+}
+
+[data-section="improve"] .improve-node {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: var(--s-3);
+  row-gap: 0;
+  align-items: center;
+  padding: var(--s-1) var(--s-4);
+}
+
+[data-section="improve"] .improve-time {
+  grid-row: 1 / span 2;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-water);
+}
+
+[data-section="improve"] .improve-node .card-title {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+[data-section="improve"] .improve-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  width: 380px;
+}
+
+[data-section="improve"] .improve-side .mascot-spot {
+  width: 380px;
+}
+
+[data-section="improve"] .improve-sticker {
+  white-space: normal;
+  text-transform: none;
+  text-align: center;
+  text-wrap: balance;
+}
+</style>
 <style>[data-section="responsible"] .resp-grid {
   flex: 1 1 auto;
   min-height: 0;
@@ -1705,11 +1859,15 @@ aside.notes { display: none !important; }
     <p class="lede">Doctor Trevichko · Доктор Тревичко</p>
     <p class="hand tilt">Snap it, and I’ll write the prescription.</p>
     <p class="caption-bar">Installable web app · English and Bulgarian</p>
+    <p class="card title-signature" data-deck-anim="pop">
+      <span class="title-signature-text">Created with </span>
+      <img class="title-signature-logo" src="assets/brand/worca-logo.png" alt="worca" width="512" height="190" decoding="async">
+    </p>
   </div>
   <div class="mascot-spot fx-wobble">
     <img class="mascot fx-sway" src="assets/mascot/well.svg" alt="Doctor Trevichko, healthy and smiling">
   </div>
-  <aside class="notes" data-time="0:00–0:15">Who here has a houseplant at home they cannot name? Hands up. We have been there too. Meet Doctor Trevichko — a plant doctor in your pocket.</aside>
+  <aside class="notes" data-time="0:00–0:15">Who here has a houseplant at home they cannot name? Hands up. We have been there too. Meet Doctor Trevichko — a plant doctor in your pocket. We created it with worca.</aside>
 </section>
 
 <section data-section="video" data-label="Promo video" class="ground-dots">
@@ -1794,9 +1952,7 @@ aside.notes { display: none !important; }
     </div>
   </div>
 
-  <aside class="notes" data-time="0:50–1:35">
-    So what do we build? One installable web app, a PWA, in Bulgarian and English, with light and dark themes, and three modes. Identify and Care takes one to three photos from the camera or an upload, and returns the genus, the common name, a confidence level and a plain-language care guide, with toxicity for kids and pets always first. Check Illness gives a plant-aware diagnosis with step-by-step, home-safe treatment, such as neem oil or insecticidal soap, and sends you to a professional when it is unsure. Suggest a Flower is text only.
-  </aside>
+  <aside class="notes" data-time="0:50–1:30">So what do we build? One installable web app, a PWA, in Bulgarian and English, with light and dark themes, and three modes. Identify and Care takes one to three photos and returns the genus, the common name, a confidence level and a plain-language care guide, with toxicity for kids and pets always first. Check Illness gives a plant-aware diagnosis with step-by-step, home-safe treatment, such as neem oil or insecticidal soap, and sends you to a professional when unsure. Suggest a Flower is text only.</aside>
 </section>
 
 <section data-section="different" data-label="What's different" class="ground-lilac">
@@ -1830,7 +1986,7 @@ aside.notes { display: none !important; }
     </figure>
   </div>
 
-  <aside class="notes" data-time="1:35–2:15">What makes it different? Toxicity always comes first, as a warning. An illness result is a doctor’s prescription with a stamp, and Doctor Trevichko stays wilted until every step is ticked, then he recovers. It knows the culture: in Bulgaria chrysanthemums are for graves, so a flower suggestion is always an odd number, with nothing funeral-related. And answers are generated directly in English or Bulgarian, not translated.</aside>
+  <aside class="notes" data-time="1:30–2:10">What makes it different? Toxicity always comes first, as a warning. An illness result is a doctor’s prescription with a stamp, and Doctor Trevichko stays wilted until every step is ticked, then he recovers. It knows the culture: in Bulgaria chrysanthemums are for graves, so a flower suggestion is always an odd number, with nothing funeral-related. And answers are generated directly in English or Bulgarian, not translated.</aside>
 </section>
 
 <section data-section="demo" data-label="LIVE DEMO" class="ground-forest">
@@ -1847,20 +2003,6 @@ aside.notes { display: none !important; }
         <li>Switch the language</li>
       </ol>
 
-      <p class="label demo-fallback">
-        <span class="key ring">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 2l20 20"/>
-            <path d="M8.5 16.4a5 5 0 0 1 7 0"/>
-            <path d="M5 12.9a10 10 0 0 1 5.2-2.7"/>
-            <path d="M14 10.3a10 10 0 0 1 5 2.6"/>
-            <path d="M2 8.8a15 15 0 0 1 4.2-2.6"/>
-            <path d="M10.5 5.2A15 15 0 0 1 22 8.8"/>
-            <path d="M12 20h.01"/>
-          </svg>
-        </span>
-        <span>If Wi-Fi fails, replay the promo video or use backup screenshots.</span>
-      </p>
     </div>
 
     <div class="demo-side">
@@ -1874,107 +2016,21 @@ aside.notes { display: none !important; }
     </div>
   </div>
 
-  <aside class="notes" data-time="2:15–6:15">
+  <aside class="notes" data-time="2:10–5:40">
     Enough slides — let’s meet the doctor. We’re switching to the app now, and we’ll treat a plant together, live.
 
-    Run-sheet. 2:15 to 3:15, identify a plant. We upload a photo. We point at the toxicity warning, which is shown first, then the confidence and the care guide.
+    Run-sheet. 2:10 to 3:05, identify a plant. We upload a photo. We point at the toxicity warning, which is shown first, then the confidence and the care guide.
 
-    3:15 to 4:30, check an illness. We show the prescription with its stamp and the wilted mascot, then tick each step until he recovers.
+    3:05 to 4:10, check an illness. We show the prescription with its stamp and the wilted mascot, then tick each step until he recovers.
 
-    4:30 to 5:30, suggest a flower in Bulgarian. We point out the odd number of flowers, and that no funeral flowers are suggested.
+    4:10 to 5:05, suggest a flower in Bulgarian. We point out the odd number of flowers, and that no funeral flowers are suggested.
 
-    5:30 to 6:00, switch the language, and the theme.
+    5:05 to 5:30, switch the language, and the theme.
 
-    6:00 to 6:15, return to the deck.
+    5:30 to 5:40, return to the deck.
 
     Fallback: if Wi-Fi fails, we replay the promo video from slide 2, or open the backup screenshots, and narrate the same four steps.
   </aside>
-</section>
-
-<section class="ground-sky" data-section="architecture" data-label="Architecture">
-  <div class="bleed" aria-hidden="true"><i class="big-circle arch-circle"></i></div>
-
-  <div class="slide-head">
-    <h2 class="slide-title">45-second cut-off? The AI moved out.</h2>
-  </div>
-
-  <i class="doodle doodle-sparkle ink-water" aria-hidden="true"></i>
-  <i class="doodle doodle-squiggle ink-ink" aria-hidden="true"></i>
-
-  <div class="arch-flow">
-    <div class="card arch-node">
-      <div class="card-title">Web app</div>
-      <div class="label">React + Vite PWA · Static Web Apps</div>
-    </div>
-
-    <svg class="arch-link arch-link-1" viewBox="0 0 64 24" aria-hidden="true">
-      <path d="M12 12C20 5 26 19 34 12S48 8 58 12M48 4l10 8-10 8"/>
-    </svg>
-
-    <div class="card key arch-node" data-deck-anim="pop">
-      <div class="card-title">AI proxy</div>
-      <div class="label">Function App · Node 20</div>
-    </div>
-
-    <svg class="arch-link arch-link-2" viewBox="0 0 112 636" aria-hidden="true">
-      <path d="M12 318C20 311 28 325 40 318M40 318C35 250 45 180 40 130C40 108 62 106 104 98M40 318C46 380 36 460 40 506C40 528 62 530 104 538M40 318C58 322 78 314 104 318M92 86L106 98L92 110M92 306L106 318L92 330M92 526L106 538L92 550"/>
-    </svg>
-
-    <div class="arch-stack">
-      <div class="card arch-node">
-        <div class="card-title">Claude vision</div>
-        <div class="label">Haiku · Sonnet · Opus (configurable)</div>
-      </div>
-      <div class="card arch-node">
-        <div class="card-title">Plant classifier</div>
-        <div class="label">ViT genus hint</div>
-      </div>
-      <div class="card arch-node">
-        <div class="card-title">Usage counter</div>
-        <div class="label">Table Storage</div>
-      </div>
-    </div>
-  </div>
-
-  <aside class="notes" data-time="6:15–7:15">The app is a React and Vite PWA on Azure Static Web Apps. The functions that come with Static Web Apps cut a request at 45 seconds, so every AI call goes to a separate Azure Function App in Node 20 and TypeScript: our AI proxy. It calls Anthropic Claude vision and validates every reply against a JSON schema. The model is one app setting, ANTHROPIC_MODEL: Haiku by default for speed and cost, Sonnet or Opus without code changes. A Python ViT classifier on Azure Container Apps gives only a genus hint; Claude decides. It knows 47 houseplants and can be confidently wrong outside them, so a wider classifier is next. A per-session counter in Azure Table Storage limits usage.</aside>
-</section>
-
-<section class="ground-dots" data-section="responsible" data-label="Responsible AI">
-  <header class="slide-head">
-    <h2 class="slide-title">Doctor’s orders: no photos kept.</h2>
-  </header>
-
-  <i class="doodle doodle-star ink-water" aria-hidden="true"></i>
-  <i class="doodle doodle-leaf ink-ink" aria-hidden="true"></i>
-
-  <ul class="resp-grid" data-deck-anim="pop">
-    <li class="card">
-      <span class="key ring"><span class="dot-icon is-water"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span></span>
-      <p class="card-title">Photos discarded after processing</p>
-    </li>
-    <li class="card">
-      <span class="dot-icon is-sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg></span>
-      <p class="card-title">Access code checked first</p>
-    </li>
-    <li class="card">
-      <span class="dot-icon is-clay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="15" r="1"/></svg></span>
-      <p class="card-title">Per-session usage limit</p>
-    </li>
-    <li class="card">
-      <span class="dot-icon is-pink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg></span>
-      <p class="card-title">Clear error and retry states</p>
-    </li>
-    <li class="card">
-      <span class="dot-icon is-leaf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/><path d="M3 3l18 18"/></svg></span>
-      <p class="card-title">Non-plant photos rejected</p>
-    </li>
-    <li class="card">
-      <span class="dot-icon is-lilac"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><path d="M10 12.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5"/><path d="M12 18h.01"/></svg></span>
-      <p class="card-title">Unsure? Candidates and retake tips</p>
-    </li>
-  </ul>
-
-  <aside class="notes" data-time="7:15–8:15">We guard every AI call. Photos are discarded after processing, and a privacy note tells users so. An access code is checked before any AI call is made, and it is the main gate. On top of that, each session has a usage limit, tracked in Table Storage. When the AI is unavailable or something goes wrong, the user sees a clear message and can retry. Images that are not plants are rejected. When the model is unsure, it shows candidates and tips for a better photo instead of guessing. And for uncertain illness cases, we tell people to see a professional.</aside>
 </section>
 
 <section data-section="impact" data-label="Impact + next" class="ground-pink">
@@ -2018,8 +2074,190 @@ aside.notes { display: none !important; }
     </div>
   </div>
 
-  <aside class="notes" data-time="8:15–9:15">Today, any home-plant owner gets a name, care and treatment in plain language. Parents and pet owners see toxicity first. Bulgarian speakers get native answers that respect local customs, and it installs straight from the browser. The honest limit: the classifier knows only 47 houseplants. Next, we plan features made for Bulgaria: a calendar of name days and holidays like Gergyovden, Tsvetnitsa, 8 March and 1 September, with flower suggestions that keep the odd-number rule; a safe-foraging check warning about toxic look-alikes, such as wild garlic versus lily of the valley; and a garden doctor for peppers, tomatoes and grapes, with remedies from local shops.</aside>
+  <aside class="notes" data-time="8:30–9:15">Today, any home-plant owner gets a name, care and treatment in plain language. Parents and pet owners see toxicity first. Bulgarian speakers get native answers that respect local customs, installed from the browser. The honest limit: the classifier knows only 47 houseplants. Next, for Bulgaria: a calendar of name days and holidays like Gergyovden, Tsvetnitsa, 8 March and 1 September, with odd-number flower suggestions; a safe-foraging check for toxic look-alikes, such as wild garlic versus lily of the valley; and a garden doctor for peppers, tomatoes and grapes, with local remedies.</aside>
 </section>
+
+<section class="ground-sky" data-section="architecture" data-label="Architecture">
+  <div class="bleed" aria-hidden="true"><i class="big-circle arch-circle"></i></div>
+
+  <div class="slide-head">
+    <h2 class="slide-title">Architecture</h2>
+  </div>
+
+  <i class="doodle doodle-sparkle ink-water" aria-hidden="true"></i>
+  <i class="doodle doodle-squiggle ink-ink" aria-hidden="true"></i>
+
+  <div class="arch-flow">
+    <div class="card arch-node">
+      <div class="card-title">Web app</div>
+      <div class="label">React + Vite PWA · Static Web Apps</div>
+    </div>
+
+    <svg class="arch-link arch-link-1" viewBox="0 0 64 24" aria-hidden="true">
+      <path d="M12 12C20 5 26 19 34 12S48 8 58 12M48 4l10 8-10 8"/>
+    </svg>
+
+    <div class="card key arch-node" data-deck-anim="pop">
+      <div class="card-title">AI proxy</div>
+      <div class="label">Function App · Node 20</div>
+    </div>
+
+    <svg class="arch-link arch-link-2" viewBox="0 0 112 636" aria-hidden="true">
+      <path d="M12 318C20 311 28 325 40 318M40 318C35 250 45 180 40 130C40 108 62 106 104 98M40 318C46 380 36 460 40 506C40 528 62 530 104 538M40 318C58 322 78 314 104 318M92 86L106 98L92 110M92 306L106 318L92 330M92 526L106 538L92 550"/>
+    </svg>
+
+    <div class="arch-stack">
+      <div class="card arch-node">
+        <div class="card-title">Claude vision</div>
+        <div class="label">Haiku · Sonnet · Opus (configurable)</div>
+      </div>
+      <div class="card arch-node">
+        <div class="card-title">Plant classifier</div>
+        <div class="label">ViT genus hint</div>
+      </div>
+      <div class="card arch-node">
+        <div class="card-title">Usage counter</div>
+        <div class="label">Table Storage</div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes" data-time="5:40–6:25">The app is a React and Vite PWA on Azure Static Web Apps. Its functions cut a request at 45 seconds, so AI calls go to a separate Function App, our AI proxy. It calls Anthropic Claude vision and checks every reply against a JSON schema. The model is one app setting: Haiku by default for speed and cost, Sonnet or Opus without code changes. A ViT classifier on Container Apps gives only a genus hint. It knows 47 houseplants but is confidently wrong outside them. A session counter in Table Storage limits usage.</aside>
+</section>
+
+<section class="ground-dots" data-section="responsible" data-label="Responsible AI">
+  <header class="slide-head">
+    <h2 class="slide-title">Doctor’s orders: no photos kept.</h2>
+  </header>
+
+  <i class="doodle doodle-star ink-water" aria-hidden="true"></i>
+  <i class="doodle doodle-leaf ink-ink" aria-hidden="true"></i>
+
+  <ul class="resp-grid" data-deck-anim="pop">
+    <li class="card">
+      <span class="key ring"><span class="dot-icon is-water"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span></span>
+      <p class="card-title">Photos discarded after processing</p>
+    </li>
+    <li class="card">
+      <span class="dot-icon is-sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg></span>
+      <p class="card-title">Access code checked first</p>
+    </li>
+    <li class="card">
+      <span class="dot-icon is-clay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="15" r="1"/></svg></span>
+      <p class="card-title">Per-session usage limit</p>
+    </li>
+    <li class="card">
+      <span class="dot-icon is-pink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg></span>
+      <p class="card-title">Clear error and retry states</p>
+    </li>
+    <li class="card">
+      <span class="dot-icon is-leaf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/><path d="M3 3l18 18"/></svg></span>
+      <p class="card-title">Non-plant photos rejected</p>
+    </li>
+    <li class="card">
+      <span class="dot-icon is-lilac"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><path d="M10 12.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5"/><path d="M12 18h.01"/></svg></span>
+      <p class="card-title">Unsure? Candidates and retake tips</p>
+    </li>
+  </ul>
+
+  <aside class="notes" data-time="7:45–8:30">We guard every AI call. Photos are discarded after processing, and a privacy note tells users so. An access code is checked before any AI call, and it is the main gate. Each session also has a usage limit, tracked in Table Storage. When the AI is unavailable or something goes wrong, the user sees a clear message and can retry. Images that are not plants are rejected. When the model is unsure, it shows candidates and tips for a better photo instead of guessing. For uncertain illness cases, we tell people to see a professional.</aside>
+</section>
+
+<section class="ground-lilac" data-section="built" data-label="How we built it">
+  <header class="slide-head">
+    <h2 class="slide-title">From spec to a working app in an hour.</h2>
+  </header>
+
+  <i class="doodle doodle-sparkle ink-water" aria-hidden="true"></i>
+  <i class="doodle doodle-leaf ink-ink" aria-hidden="true"></i>
+
+  <div class="built-flow">
+    <div class="card built-node">
+      <span class="dot-icon is-sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+      <div class="card-title">Spec, plan, tasks</div>
+      <div class="label">speckit · 7 phases, 51 tasks</div>
+    </div>
+
+    <svg class="built-link" viewBox="0 0 64 24" aria-hidden="true">
+      <path d="M12 12C20 5 26 19 34 12S48 8 58 12M48 4l10 8-10 8"/>
+    </svg>
+
+    <div class="card key built-node" data-deck-anim="pop">
+      <img class="built-logo" src="assets/brand/worca-logo.png" alt="worca" width="512" height="190" decoding="async">
+
+      <div class="card-title">worca workflow</div>
+      <div class="label">generated from the spec</div>
+    </div>
+
+    <svg class="built-link" viewBox="0 0 64 24" aria-hidden="true">
+      <path d="M12 12C20 5 26 19 34 12S48 8 58 12M48 4l10 8-10 8"/>
+    </svg>
+
+    <div class="card built-node">
+      <span class="dot-icon is-leaf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg></span>
+      <div class="card-title">First app: 4 runs</div>
+      <div class="label">Dec 16 · 10:30 → 11:29</div>
+    </div>
+  </div>
+
+  <p class="hand built-caption">Every run: plan → build → review → PR</p>
+
+  <aside class="notes" data-time="6:25–7:05">How did we build it? We started from a detailed specification: a spec, a plan and a task list, written with speckit. We gave that specification to worca and asked it to generate a workflow. Then each phase of the task list became a worca run that planned, implemented and reviewed the change, and opened a pull request. Four runs on the morning of December sixteenth, about an hour, and we had a first working app.</aside>
+</section>
+
+<section class="ground-sun" data-section="improve" data-label="Kept improving">
+  <header class="slide-head">
+    <h2 class="slide-title">Then we kept improving it.</h2>
+  </header>
+
+  <div class="improve-body">
+    <ol class="improve-line" data-deck-anim="pop">
+      <svg class="improve-link" viewBox="0 0 48 700" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24 6C10 60 38 110 24 165S10 270 24 330S38 440 24 500S10 590 24 640M12 628L24 658L36 628"/>
+      </svg>
+      <li class="card improve-node">
+        <span class="improve-time">11:36</span>
+        <span class="card-title">Live on Azure</span>
+        <span class="label">auto-deploy on every push</span>
+      </li>
+      <li class="card improve-node">
+        <span class="improve-time">12:25</span>
+        <span class="card-title">A real doctor’s look</span>
+        <span class="label">glass UI → prescriptions</span>
+      </li>
+      <li class="card improve-node">
+        <span class="improve-time">14:19</span>
+        <span class="card-title">Plant-aware illness check</span>
+        <span class="label">genus shown, treatment tailored</span>
+      </li>
+      <li class="card improve-node">
+        <span class="improve-time">14:31</span>
+        <span class="card-title">Classifier hint</span>
+        <span class="label">service on Azure, model swap</span>
+      </li>
+      <li class="card improve-node">
+        <span class="improve-time">14:36</span>
+        <span class="card-title">Flowers with price and picture</span>
+        <span class="label">several options, stacked cards</span>
+      </li>
+      <li class="card improve-node">
+        <span class="improve-time">15:17</span>
+        <span class="card-title">CI and final touches</span>
+        <span class="label">checks on every PR · oak stamp · warm-up</span>
+      </li>
+    </ol>
+
+    <figure class="improve-side">
+      <div class="mascot-spot">
+        <img class="mascot fx-sway" src="assets/mascot/bloom.svg" alt="Doctor Trevichko, blooming" width="320" height="432">
+      </div>
+      <figcaption class="pill is-ink improve-sticker" role="img" aria-label="19 worca runs and 19 commits in one day, Dec 16, 10:30–17:39">19 worca runs<br>19 commits<br>one day</figcaption>
+    </figure>
+  </div>
+
+  <aside class="notes" data-time="7:05–7:45">After the first version, we kept improving it, the same day. Some passes were worca runs, some were our own edits. It went live on Azure with auto-deploy. It got the doctor’s look and his prescriptions. The illness check learned the plant’s genus first. A classifier gives a genus hint. Flowers got a price and a picture. And CI checks every pull request. In total, nineteen worca runs and nineteen hand commits, all in one day.</aside>
+</section>
+
 
 <section data-section="close" data-label="Close" class="ground-sun">
   <i class="doodle doodle-daisy close-d1" aria-hidden="true"></i>
