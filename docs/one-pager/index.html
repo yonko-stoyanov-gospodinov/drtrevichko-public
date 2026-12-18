@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor Trevichko · Доктор Тревичко — judges’ handout</title>
+<style data-worca-doc>@page{size:A4;margin:18mm 16mm 20mm;@bottom-right{content:counter(page);font-size:9pt}@top-left{content:"Doctor Trevichko \0000B7  \000414 \00043E \00043A \000442 \00043E \000440  \000422 \000440 \000435 \000432 \000438 \000447 \00043A \00043E  \002014  judges\002019  handout";font-size:9pt}}
+@page:first{@top-left{content:none}}
+@media print{:root{color-scheme:light!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}figure,tr,.callout,pre,svg,blockquote{break-inside:avoid;page-break-inside:avoid}p,li{orphans:3;widows:3}.doc-toc{break-after:page}}
+.doc-toc ol{list-style:none;margin:0;padding:0}
+.doc-toc ol ol{padding-left:1.5em}
+.doc-toc li{margin:.25em 0}
+.doc-toc-num{display:inline-block;min-width:2.5em;font-variant-numeric:tabular-nums}</style>
+<style>/* Doctor Trevichko — one-page A4 judges' handout.
+   worca's document token names, in the finished slide deck's look (design d_10493c2cbde5): the app palette,
+   Unbounded / Rubik / Caveat (OFL, Latin + Cyrillic, in assets/fonts/), thick ink outlines, solid colour circle icons,
+   the prescription slip and its green stamp. Deck sizes are divided by about 3.2 for A4.
+   Sizes are px and print as they show: 12px is 9pt, the smallest text on the page. Light only: the handout is printed. */
+
+/* ---------- Fonts: OFL, shipped in assets/fonts (Latin + Cyrillic) ---------- */
+@font-face{font-family:"Unbounded";font-style:normal;font-display:block;font-weight:200 900;
+  src:url("assets/fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-style:normal;font-display:block;font-weight:200 900;
+  src:url("assets/fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";font-style:normal;font-display:block;font-weight:300 900;
+  src:url("assets/fonts/rubik-cyrillic-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/rubik-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Rubik";font-style:normal;font-display:block;font-weight:300 900;
+  src:url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Caveat";font-style:normal;font-display:block;font-weight:400 700;
+  src:url("assets/fonts/caveat-cyrillic-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/caveat-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Caveat";font-style:normal;font-display:block;font-weight:400 700;
+  src:url("assets/fonts/caveat-latin-wght-normal.woff2") format("woff2-variations"),url("assets/fonts/caveat-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+
+  /* ---------- App palette (the deck's theme) — never change these ---------- */
+  --c-sun:#ffcf3a;
+  --c-sky:#bfe2f6;
+  --c-lilac:#d3c2ee;
+  --c-pink:#ffb3c7;
+  --c-paper:#f1f0ec;          /* the off-white around the sheet on screen */
+  --c-ink:#16301f;            /* forest ink: text and every outline */
+  --c-ink-muted:#3d5445;      /* 9.4:1 on white, 7.6:1 on the lightest tints */
+  --c-water:#1f4fd8;          /* handwriting blue: 6.6:1 on white, 5.8:1 on sun tint */
+  --c-stamp:#23803f;          /* stamp green: 4.9:1 on white, bold text only */
+  --c-clay:#e88a55;
+  --c-leaf:#8be36b;
+  --c-mint:#e3f5dc;
+  --c-white:#ffffff;
+  --c-line-soft:#9db0a2;      /* dashed slip lines */
+  --c-alarm:#c4212f;          /* toxicity warning: 5.4:1 on alarm-soft */
+  --c-alarm-soft:#fde7e8;
+  --c-dot:rgba(22,48,31,.13); /* the deck's dot grid, screen only */
+
+  /* Light tints of the app colours: the grounds of the page. They print light and read as pale grey in black and white. */
+  --tint-sun:#ffeeba;         /* the header */
+  --tint-sky:#dff1fb;         /* how it works */
+  --tint-lilac:#e9e0f7;       /* next */
+  --tint-pink:#ffdde6;        /* the problem strip */
+  --tint-mint:var(--c-mint);  /* responsible AI */
+
+  /* ---------- worca's document roles ---------- */
+  --doc-bg:var(--c-paper);    /* around the sheet on screen; white in print */
+  --doc-surface:var(--c-white);
+  --doc-ink:var(--c-ink);
+  --doc-ink-2:var(--c-ink-muted);
+  --doc-line:var(--c-line-soft);
+  --doc-accent:var(--c-water);
+  --ground-dots:radial-gradient(circle 1.5px at 10px 10px,var(--c-dot) 98%,transparent 100%) 0 0 / 20px 20px;
+
+  /* ---------- Type: three families, nothing else ---------- */
+  --font-sans:"Rubik",system-ui,sans-serif;          /* everything else */
+  --font-display:"Unbounded",system-ui,sans-serif;   /* heavy, wide: h1, h2, card titles, "Rp." */
+  --font-hand:"Caveat",cursive;                      /* the doctor's blue ink: never under --fs-hand-s */
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;   /* the access code only */
+  --fw-body:400;
+  --fw-medium:500;
+  --fw-bold:600;
+  --fw-display:800;
+  --fw-hand:600;
+  --track-display:-0.03em;
+
+  --fs-1:12px;                /* 9pt, the floor: labels, diagram sub-lines, team, stamp */
+  --fs-2:12.5px;              /* card text, list items */
+  --fs-3:13.5px;              /* body, sub-line, diagram node names */
+  --fs-4:15px;                /* card titles (Unbounded), brand line, the URL */
+  --fs-5:16px;                /* section h2 (Unbounded is wide) */
+  --fs-6:22px;                /* "Rp." */
+  --fs-7:30px;                /* the headline, once */
+  --fs-hand-s:19px;           /* Caveat signature */
+  --fs-hand:23px;             /* Caveat line in the header */
+  --lh-body:1.35;
+  --lh-title:1.1;
+  --lh-hand:1.05;
+
+  /* ---------- Space ---------- */
+  --space-1:4px;
+  --space-2:6px;              /* inside a group */
+  --space-3:8px;              /* between the parts of a box */
+  --space-4:12px;             /* the one padding of every box: header, card, panel, slip */
+  --space-5:14px;             /* between sections on the sheet */
+  --space-6:20px;
+  --space-7:28px;
+
+  /* ---------- Radii (inner = outer − padding, 0 when negative) ---------- */
+  --r-1:4px;                  /* tick boxes, a box inside a 12px-padded card */
+  --r-2:8px;                  /* diagram nodes */
+  --r-3:16px;                 /* header, cards, panels, slip */
+  --r-pill:999px;             /* pills, stickers, circles */
+
+  /* ---------- Outlines and the one shadow ---------- */
+  --outline:2.5px;            /* one ink weight for every drawn edge */
+  --outline-thin:1.5px;       /* dashed slip lines, planned boxes */
+  --shadow-1:2px 2px 0 var(--c-ink);              /* tilted stickers only: a hard ink shadow, prints solid */
+  --shadow-page:0 2px 14px rgba(22,48,31,.16);   /* the sheet on screen; none in print */
+
+  /* ---------- Tilts (the `rotate` property) ---------- */
+  --tilt-l:-2deg;
+  --tilt-r:2deg;
+  --tilt-hand:-3deg;
+  --tilt-stamp:-12deg;
+
+  /* ---------- Icons: one family, 24-unit viewBox, round caps, currentColor ---------- */
+  --icon-sm:14px;             /* inside a sticker or a line of text */
+  --icon-md:17px;             /* inside a dot icon */
+  --icon-stroke:2.25;
+  --dot-icon:30px;            /* solid colour circle holding an icon */
+  --tick:16px;                /* tick and planned boxes */
+
+  /* ---------- Doodles ---------- */
+  --doodle-s:16px;
+  --doodle-m:22px;
+
+  /* ---------- Pictures ---------- */
+  --mascot-ratio:320 / 432;   /* every mascot pose in assets/mascot/ */
+  --mascot-spot:140px;        /* the white circle behind the mascot in the header */
+  --qr:30mm;                  /* the QR code, quiet zone included */
+  --stamp-size:84px;          /* the green round stamp */
+
+  /* ---------- The sheet: A4, 10 mm margins on screen and in print ---------- */
+  --page-w:210mm;
+  --page-h:297mm;
+  --page-margin:10mm;         /* the content box is 718 × 1047 px */
+
+  /* ---------- Charts (the handout has none; kept for the kit) ---------- */
+  --chart-1:var(--c-water);
+  --chart-2:var(--c-clay);
+  --chart-3:var(--c-stamp);
+  --chart-4:var(--c-sun);
+  --chart-5:var(--c-pink);
+  --chart-6:var(--c-lilac);
+  --chart-ink:var(--c-ink-muted);
+
+  /* ---------- Callout tones: a ground and the ink that reads on it ---------- */
+  --tone-info-bg:var(--tint-sky);
+  --tone-info-ink:var(--c-ink);
+  --tone-note-bg:var(--tint-mint);
+  --tone-note-ink:var(--c-stamp);
+  --tone-warn-bg:var(--c-alarm-soft);   /* the toxicity warning */
+  --tone-warn-ink:var(--c-alarm);
+  --tone-risk-bg:var(--c-alarm-soft);
+  --tone-risk-ink:var(--c-alarm);
+}
+
+@media print{
+  :root{
+    --doc-bg:var(--c-white);
+    --ground-dots:none;
+    --shadow-page:none;
+  }
+}
+</style>
+<style>/* A document's reading styles and every pattern of the kit's CONTRACT.md. Look-neutral: every value is a token of
+   tokens.css, so a brief's or a project's look rewrites tokens.css only and keeps this file. */
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--doc-bg)}
+body{margin:0;background:var(--doc-bg);color:var(--doc-ink);font-family:var(--font-sans);font-size:var(--fs-3);line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* The page column: the shell's main element. */
+.doc{max-width:46rem;margin:0 auto;padding:var(--space-7) var(--space-5);background:var(--doc-surface)}
+.doc-head{margin:0 0 var(--space-6);padding-bottom:var(--space-5);border-bottom:1px solid var(--doc-line)}
+.doc-title{margin:0 0 var(--space-3);font-size:var(--fs-7);line-height:var(--lh-title);font-weight:700;text-wrap:balance}
+.doc-subtitle{margin:0 0 var(--space-4);font-size:var(--fs-5);line-height:var(--lh-title);font-weight:500;color:var(--doc-ink-2)}
+.doc-meta{margin:0;font-size:var(--fs-2);color:var(--doc-ink-2);font-variant-numeric:tabular-nums}
+
+/* Headings and text. */
+h1,h2,h3,h4{line-height:var(--lh-title);text-wrap:balance;margin:0}
+h2{font-size:var(--fs-6);font-weight:700;margin:var(--space-6) 0 var(--space-4)}
+h3{font-size:var(--fs-4);font-weight:600;margin:var(--space-5) 0 var(--space-3)}
+h4{font-size:var(--fs-3);font-weight:600;margin:var(--space-4) 0 var(--space-2)}
+p,ul,ol,dl{margin:0 0 var(--space-4)}
+li+li{margin-top:var(--space-1)}
+strong{font-weight:600}
+a{color:var(--doc-accent);text-underline-offset:.15em}
+.lede{font-size:var(--fs-4);color:var(--doc-ink-2);margin-bottom:var(--space-5)}
+blockquote{margin:0 0 var(--space-4);padding:var(--space-2) var(--space-4);border-left:3px solid var(--doc-accent);color:var(--doc-ink-2)}
+hr{border:0;border-top:1px solid var(--doc-line);margin:var(--space-6) 0}
+code,pre,kbd{font-family:var(--font-mono);font-size:.9em}
+code{padding:0 var(--space-1);border-radius:var(--r-1);background:var(--doc-bg)}
+pre{margin:0 0 var(--space-4);padding:var(--space-4);border:1px solid var(--doc-line);border-radius:var(--r-2);background:var(--doc-bg);overflow-x:auto;line-height:1.5}
+pre code{padding:0;background:none}
+
+/* Key figures: a row of numbers with their labels. */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--space-4);margin:0 0 var(--space-5);padding:0;list-style:none}
+.kpi{padding:var(--space-4);border:1px solid var(--doc-line);border-radius:var(--r-2);background:var(--doc-surface);min-width:0}
+.kpi-value{display:block;font-size:var(--fs-6);font-weight:700;line-height:var(--lh-title);font-variant-numeric:tabular-nums}
+.kpi-label{display:block;font-size:var(--fs-2);color:var(--doc-ink-2)}
+
+/* Tables. */
+table{width:100%;border-collapse:collapse;margin:0 0 var(--space-5);font-size:var(--fs-2)}
+caption{caption-side:top;text-align:left;font-weight:600;padding-bottom:var(--space-2)}
+th,td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--doc-line);text-align:left;vertical-align:top}
+thead th{font-weight:600;color:var(--doc-ink-2);border-bottom-width:2px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Callouts: one tone per job. */
+.callout{margin:0 0 var(--space-5);padding:var(--space-4);border-radius:var(--r-2);background:var(--tone-info-bg);color:var(--doc-ink)}
+.callout>:last-child{margin-bottom:0}
+.callout-title{display:block;font-weight:600;margin-bottom:var(--space-1);color:var(--tone-info-ink)}
+.callout[data-tone="note"]{background:var(--tone-note-bg)}
+.callout[data-tone="note"] .callout-title{color:var(--tone-note-ink)}
+.callout[data-tone="warn"]{background:var(--tone-warn-bg)}
+.callout[data-tone="warn"] .callout-title{color:var(--tone-warn-ink)}
+.callout[data-tone="risk"]{background:var(--tone-risk-bg)}
+.callout[data-tone="risk"] .callout-title{color:var(--tone-risk-ink)}
+
+/* Figures: charts and diagrams are static inline SVG. */
+figure{margin:0 0 var(--space-5)}
+figcaption{margin-top:var(--space-2);font-size:var(--fs-1);color:var(--doc-ink-2)}
+.chart svg,.diagram svg{display:block;width:100%;height:auto;font-family:var(--font-sans);font-size:var(--fs-1)}
+.chart text{fill:var(--chart-ink);font-variant-numeric:tabular-nums}
+.chart .axis{stroke:var(--doc-line);stroke-width:1}
+.chart .series-1{fill:var(--chart-1);stroke:var(--chart-1)}
+.chart .series-2{fill:var(--chart-2);stroke:var(--chart-2)}
+.chart .series-3{fill:var(--chart-3);stroke:var(--chart-3)}
+.chart .series-4{fill:var(--chart-4);stroke:var(--chart-4)}
+.chart .series-5{fill:var(--chart-5);stroke:var(--chart-5)}
+.chart .series-6{fill:var(--chart-6);stroke:var(--chart-6)}
+.chart .line{fill:none;stroke-width:2}
+.diagram .node rect{fill:var(--doc-surface);stroke:var(--doc-ink-2);stroke-width:1.5}
+.diagram .node text{fill:var(--doc-ink);text-anchor:middle;dominant-baseline:middle}
+.diagram .edge{fill:none;stroke:var(--doc-ink-2);stroke-width:1.5}
+.diagram .arrowhead{fill:var(--doc-ink-2)}
+
+/* The contents list worca makes: worca sets its structure, the look sets its type. */
+.doc-toc{margin:0 0 var(--space-6)}
+.doc-toc-title{font-size:var(--fs-5);margin:0 0 var(--space-3)}
+.doc-toc a{color:inherit;text-decoration:none}
+.doc-toc-num{color:var(--doc-ink-2)}
+
+@media print{
+  html,body{background:var(--doc-bg)}
+  .doc{max-width:none;padding:0;background:none}
+  a{color:inherit;text-decoration:none}
+}
+
+
+/* =====================================================================================================================
+   Doctor Trevichko — the one-page A4 handout. The deck's shared pieces at A4 size; every value is a token.
+   Builders use these as they are and style only what is their own, scoped to their section.
+   ===================================================================================================================== */
+
+/* ---------- The sheet: one A4 page, 10 mm margins, no page number ---------- */
+@page{margin:10mm;@bottom-right{content:none}}
+
+html,body{background:var(--ground-dots),var(--doc-bg)}
+body{font-family:var(--font-sans);font-size:var(--fs-3);line-height:var(--lh-body);color:var(--doc-ink)}
+
+.doc{
+  width:var(--page-w);
+  max-width:none;
+  min-height:var(--page-h);
+  margin:var(--space-6) auto;
+  padding:var(--page-margin);
+  background:var(--doc-surface);
+  box-shadow:var(--shadow-page);
+}
+
+/* The sheet's grid: every part runs the full width, except Responsible AI and Next, which share one row. */
+.sheet{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:var(--space-5) var(--space-4);
+}
+.sheet>*{grid-column:1 / -1;min-width:0}
+.sheet>[data-section="responsible"],
+.sheet>[data-section="next"]{grid-column:auto}
+
+/* Sections set their own spacing with gaps: no stray margins inside the sheet.
+   Wrapped in :where() so a section's own [data-section="…"] rules always win over these defaults. */
+.sheet [data-section]{margin:0;position:relative;isolation:isolate}
+:where(.sheet [data-section]) :is(p,ul,ol,figure){margin:0}
+:where(.sheet [data-section]) :is(ul,ol){padding:0;list-style:none}
+:where(.sheet [data-section]) li+li{margin-top:0}
+
+/* Section headings: Unbounded, heavy and wide, as the deck's titles. text-wrap-style only, so a section's
+   white-space:nowrap still holds. */
+:where(.sheet [data-section]) :is(h2,h3){
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:var(--fw-display);
+  letter-spacing:var(--track-display);
+  line-height:var(--lh-title);
+  color:var(--doc-ink);
+  text-wrap-style:balance;
+  hyphens:manual;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+:where(.sheet [data-section]) h2{font-size:var(--fs-5)}
+:where(.sheet [data-section]) h3{font-size:var(--fs-4)}
+
+/* ---------- Header (shell): sun tint, the real mascot in a white circle ---------- */
+.doc-head{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:var(--space-4);
+  margin:0;
+  padding:var(--space-4);
+  background:var(--tint-sun);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-3);
+}
+.doc-head-text{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.doc-brand{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:var(--fw-display);
+  letter-spacing:var(--track-display);
+  font-size:var(--fs-4);
+  line-height:var(--lh-title);
+}
+.doc-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:var(--fw-display);
+  letter-spacing:var(--track-display);
+  font-size:var(--fs-7);
+  line-height:var(--lh-title);
+  text-wrap:balance;
+  hyphens:manual;
+}
+.doc-hand{
+  margin:0;
+  align-self:flex-start;
+  font-family:var(--font-hand);
+  font-weight:var(--fw-hand);
+  font-size:var(--fs-hand);
+  line-height:var(--lh-hand);
+  color:var(--c-water);
+  rotate:var(--tilt-hand);
+  transform-origin:left center;
+}
+.doc-subtitle{
+  margin:0;
+  font-size:var(--fs-3);
+  line-height:var(--lh-body);
+  font-weight:var(--fw-medium);
+  color:var(--doc-ink-2);
+}
+.doc-art{
+  position:relative;
+  display:grid;
+  place-items:center;
+  padding:0 var(--space-4);
+}
+.doc-art .mascot-spot{width:var(--mascot-spot)}
+.doc-d1{top:0;left:0}
+.doc-d2{bottom:0;right:0}
+
+/* ---------- Mascot: the real Doctor Trevichko (assets/mascot/<pose>.svg, 320 × 432) ----------
+   <div class="mascot-spot"><img class="mascot" src="assets/mascot/well.svg" alt="…"></div>
+   Never cropped, recoloured, tilted or redrawn. A small one stands alone: <img class="mascot" style="height:…">. */
+.mascot{display:block;width:auto;aspect-ratio:var(--mascot-ratio);object-fit:contain;flex:none}
+.mascot-spot{
+  position:relative;
+  display:block;
+  flex:none;
+  aspect-ratio:1;
+  border-radius:var(--r-pill);
+  background:var(--c-white);
+  border:var(--outline) solid var(--c-ink);
+}
+.mascot-spot>.mascot{position:absolute;left:50%;top:9%;height:82%;translate:-50% 0}
+
+/* ---------- Box kinds: one padding (--space-4) and one radius (--r-3) each ---------- */
+/* Card: white, ink outline. <article class="card"> */
+.card{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+  padding:var(--space-4);
+  background:var(--c-white);
+  color:var(--c-ink);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-3);
+  min-width:0;
+}
+.card-head{display:flex;align-items:center;gap:var(--space-3)}
+.card-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:var(--fw-display);
+  letter-spacing:var(--track-display);
+  font-size:var(--fs-4);
+  line-height:var(--lh-title);
+  text-wrap:balance;
+}
+.card-text{margin:0;font-size:var(--fs-2);line-height:var(--lh-body);color:var(--c-ink-muted);text-wrap:pretty}
+
+/* Panel: a tinted box with the same outline, for a whole section. Put .panel and one tint on the section root. */
+.panel{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+  padding:var(--space-4);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-3);
+  background:var(--c-white);
+}
+.tint-sun{background:var(--tint-sun)}
+.tint-sky{background:var(--tint-sky)}
+.tint-lilac{background:var(--tint-lilac)}
+.tint-pink{background:var(--tint-pink)}
+.tint-mint{background:var(--tint-mint)}
+
+.label{margin:0;font-size:var(--fs-1);line-height:var(--lh-body);font-weight:var(--fw-medium);color:var(--c-ink-muted)}
+.muted{color:var(--c-ink-muted)}
+.mono{font-family:var(--font-mono);font-size:.92em;letter-spacing:0}
+
+/* Handwritten blue ink. Caveat runs small: never under --fs-hand-s. */
+.hand{font-family:var(--font-hand);font-weight:var(--fw-hand);font-size:var(--fs-hand);line-height:var(--lh-hand);color:var(--c-water)}
+.hand.is-small{font-size:var(--fs-hand-s)}
+.hand.tilt{rotate:var(--tilt-hand)}
+
+/* The one accent: handwriting blue on a white marker. On one thing of the page only. */
+.key{color:var(--c-water)}
+.key.hl{
+  background:var(--c-white);
+  padding:0 .22em;
+  border-radius:.3em .6em .35em .7em / .7em .3em .6em .35em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* ---------- Solid colour circle icon (the app's care-guide icons) ----------
+   <span class="dot-icon is-water"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></span> */
+.dot-icon{
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:var(--dot-icon);
+  height:var(--dot-icon);
+  border-radius:var(--r-pill);
+  border:var(--outline) solid var(--c-ink);
+  background:var(--c-white);
+  color:var(--c-ink);
+}
+.dot-icon .icon{width:var(--icon-md);height:var(--icon-md)}
+.dot-icon.is-water{background:var(--c-water);color:var(--c-white)}
+.dot-icon.is-sun{background:var(--c-sun)}
+.dot-icon.is-clay{background:var(--c-clay)}
+.dot-icon.is-pink{background:var(--c-pink)}
+.dot-icon.is-leaf{background:var(--c-leaf)}
+.dot-icon.is-sky{background:var(--c-sky)}
+.dot-icon.is-lilac{background:var(--c-lilac)}
+
+/* Icons: inline <svg viewBox="0 0 24 24">, one family. */
+.icon{width:var(--icon-sm);height:var(--icon-sm);flex:none;fill:none;stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Pill and sticker ----------
+   .pill: the app's buttons. .sticker: a pill that sits a little crooked, with a hard ink shadow (add .tilt-l or .tilt-r). */
+.pill,
+.sticker{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-3);
+  background:var(--c-white);
+  color:var(--c-ink);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-pill);
+  font-size:var(--fs-1);
+  line-height:var(--lh-body);
+  font-weight:var(--fw-bold);
+}
+.sticker{box-shadow:var(--shadow-1)}
+.tilt-l{rotate:var(--tilt-l)}
+.tilt-r{rotate:var(--tilt-r)}
+
+/* Safety warning: the app's alarm block. Toxicity only. */
+.warning{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-3);
+  background:var(--c-alarm-soft);
+  color:var(--c-alarm);
+  border:var(--outline) solid var(--c-alarm);
+  border-radius:var(--r-pill);
+  font-size:var(--fs-1);
+  line-height:var(--lh-body);
+  font-weight:var(--fw-bold);
+}
+.warning.sticker{box-shadow:var(--shadow-1)}
+
+/* ---------- Tick list: done (green box, white tick) and planned (empty dashed box) ----------
+   <ul class="ticks"><li class="is-done">…</li><li class="is-planned">…</li></ul> */
+.ticks{display:flex;flex-direction:column;gap:var(--space-2)}
+.ticks>li{
+  display:grid;
+  grid-template-columns:var(--tick) minmax(0,1fr);
+  align-items:start;
+  gap:var(--space-3);
+  font-size:var(--fs-2);
+  line-height:var(--lh-body);
+}
+.ticks>li::before{
+  content:"";
+  width:var(--tick);
+  height:var(--tick);
+  margin-top:calc((var(--fs-2) * var(--lh-body) - var(--tick)) / 2);
+  border-radius:var(--r-1);
+  border:var(--outline) solid var(--c-ink);
+  background:var(--c-white);
+}
+.ticks>li.is-done::before{
+  border-color:var(--c-stamp);
+  background:no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"),var(--c-stamp);
+}
+.ticks>li.is-planned::before{border-style:dashed;border-width:var(--outline-thin)}
+
+/* ---------- The prescription slip (the app's Prescription.css) ----------
+   <div class="rx"><div class="rx-head"><span class="rx-rp" aria-hidden="true">Rp.</span><h2 …>…</h2></div>
+   <ul class="rx-lines"><li>…</li></ul> … <span class="rx-sign">Dr. Trevichko</span> <span class="rx-stamp">…</span></div> */
+.rx{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+  padding:var(--space-4);
+  background:var(--c-white);
+  color:var(--c-ink);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-3);
+}
+.rx-head{display:flex;align-items:baseline;gap:var(--space-3)}
+.rx-rp{
+  font-family:var(--font-display);
+  font-weight:var(--fw-display);
+  font-size:var(--fs-6);
+  line-height:1;
+  letter-spacing:-0.04em;
+  color:var(--c-ink);
+}
+.rx-lines{display:flex;flex-direction:column}
+.rx-lines>li{padding:var(--space-1) 0;border-bottom:var(--outline-thin) dashed var(--c-line-soft)}
+.rx-sign{
+  font-family:var(--font-hand);
+  font-weight:var(--fw-hand);
+  font-size:var(--fs-hand-s);
+  line-height:1;
+  color:var(--c-water);
+  rotate:var(--tilt-hand);
+}
+/* Green round rubber stamp: bold uppercase green on white. */
+.rx-stamp{
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:var(--stamp-size);
+  height:var(--stamp-size);
+  padding:var(--space-3);
+  border:var(--outline) solid var(--c-stamp);
+  outline:var(--outline-thin) solid var(--c-stamp);
+  outline-offset:calc(-1 * var(--space-2) - var(--outline));
+  border-radius:var(--r-pill);
+  background:var(--c-white);
+  color:var(--c-stamp);
+  font-size:var(--fs-1);
+  line-height:1.1;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-align:center;
+  rotate:var(--tilt-stamp);
+}
+
+/* ---------- Diagram: the deck's look on worca's diagram pattern ----------
+   Draw the SVG at 1:1 (viewBox width 718 for the full sheet width) so its text is the size it says.
+   Node fills: <g class="node is-sky"> · is-sun · is-lilac · is-mint · is-pink. */
+.diagram svg{font-family:var(--font-sans);font-size:var(--fs-1)}
+.diagram .node rect{fill:var(--c-white);stroke:var(--c-ink);stroke-width:var(--outline)}
+.diagram .node.is-sky rect{fill:var(--c-sky)}
+.diagram .node.is-sun rect{fill:var(--c-sun)}
+.diagram .node.is-lilac rect{fill:var(--c-lilac)}
+.diagram .node.is-mint rect{fill:var(--c-mint)}
+.diagram .node.is-pink rect{fill:var(--c-pink)}
+.diagram .node text{fill:var(--c-ink);text-anchor:middle;dominant-baseline:middle}
+.diagram .node .node-name{font-size:var(--fs-3);font-weight:var(--fw-bold)}
+.diagram .node .node-sub{font-size:var(--fs-1);font-weight:var(--fw-body);fill:var(--c-ink)}
+.diagram .edge{fill:none;stroke:var(--c-ink);stroke-width:var(--outline);stroke-linecap:round}
+.diagram .arrowhead{fill:var(--c-ink)}
+.diagram figcaption{margin-top:var(--space-3);font-size:var(--fs-2);color:var(--c-ink-muted)}
+
+/* ---------- Doodles: hand-drawn marks in app colours ----------
+   <i class="doodle doodle-star ink-water" aria-hidden="true"></i>, placed in the section CSS; at most one per section,
+   in a margin of its box, never over text. */
+.doodle{
+  position:absolute;
+  z-index:-1;
+  display:block;
+  width:var(--doodle-m);
+  aspect-ratio:1;
+  background:currentColor;
+  pointer-events:none;
+  -webkit-mask:var(--doodle) center / contain no-repeat;
+          mask:var(--doodle) center / contain no-repeat;
+}
+.doodle.size-s{width:var(--doodle-s)}
+.doodle-star{--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M24 4L29.3 16.7L43 17.8L32.6 26.8L35.8 40.2L24 33L12.2 40.2L15.4 26.8L5 17.8L18.7 16.7Z'/%3E%3C/svg%3E")}
+.doodle-sparkle{--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='black' d='M24 3Q26 22 45 24Q26 26 24 45Q22 26 3 24Q22 22 24 3Z'/%3E%3C/svg%3E")}
+.doodle-leaf{--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 40C8 20 20 8 42 6C40 28 28 40 8 40Z'/%3E%3Cpath d='M8 40C18 30 26 22 34 14'/%3E%3C/svg%3E")}
+/* The doctor's pink hair daisy, drawn in its own colours (no ink class). */
+.doodle-daisy{
+  -webkit-mask:none;
+          mask:none;
+  background:var(--doodle) center / contain no-repeat;
+  --doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Cg fill='%23ffb3c7' stroke='%2316301f' stroke-width='1.5'%3E%3Cellipse cy='-12.4' rx='5.2' ry='10'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(45)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(90)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(135)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(180)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(225)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(270)'/%3E%3Cellipse cy='-12.4' rx='5.2' ry='10' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='6.8' fill='%23ffcf3a' stroke='%2316301f' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.ink-water{color:var(--c-water)}
+.ink-clay{color:var(--c-clay)}
+.ink-stamp{color:var(--c-stamp)}
+.ink-ink{color:var(--c-ink)}
+
+/* ---------- Print: the page is the sheet ---------- */
+@media print{
+  html,body{background:var(--c-white)}
+  .doc{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;background:none}
+  .sheet [data-section],.doc-head{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+<style>[data-section="problem"]{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--space-3);
+  box-sizing:border-box;
+  max-height:44px;
+  margin:0;
+  padding:var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  background:var(--tint-pink);
+  border:var(--outline) solid var(--c-ink);
+  border-radius:var(--r-pill);
+}
+[data-section="problem"] h2{
+  margin:0;
+  font-family:var(--font-sans);
+  font-weight:var(--fw-bold);
+  font-size:var(--fs-3);
+  letter-spacing:0;
+  line-height:var(--lh-title);
+  color:var(--c-ink);
+  white-space:nowrap;
+}
+</style>
+<style>[data-section="modes"]{display:flex;flex-direction:column;gap:var(--space-3)}
+[data-section="modes"] .modes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);align-items:stretch}
+[data-section="modes"] .card{gap:var(--space-1)}
+[data-section="modes"] .card-title{min-width:0}
+[data-section="modes"] .modes-warning{
+  display:flex;align-self:stretch;margin-top:auto;
+  border-radius:var(--r-1);
+}
+[data-section="modes"] .modes-warning .icon{width:var(--icon-sm);height:var(--icon-sm)}
+[data-section="modes"] .modes-sticker{
+  display:block;align-self:center;width:calc(100% - var(--space-2));margin-top:auto;
+  border-radius:var(--r-1);background:var(--tint-lilac);
+}
+[data-section="modes"] .modes-recover{display:flex;flex-direction:column;gap:0;margin-top:auto}
+[data-section="modes"] .modes-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+[data-section="modes"] .modes-row .mascot{height:44px}
+[data-section="modes"] .modes-arrow{color:var(--c-ink)}
+[data-section="modes"] .modes-ticks{flex-direction:row;gap:var(--space-2)}
+[data-section="modes"] .modes-ticks>li{display:block;width:var(--tick);height:var(--tick)}
+[data-section="modes"] .modes-ticks>li::before{display:block;margin-top:0}
+[data-section="modes"] .modes-recover .label{line-height:var(--lh-title)}
+</style>
+<style>[data-section="how"]{display:flex;flex-direction:column;gap:var(--space-3);max-height:150px}
+[data-section="how"] .diagram{margin:0}
+[data-section="how"] .diagram svg{overflow:visible}
+[data-section="how"] .diagram .node .node-name,
+[data-section="how"] .diagram .node .node-sub{dominant-baseline:central}
+[data-section="how"] .diagram figcaption{margin-top:var(--space-1);font-size:var(--fs-1);line-height:var(--lh-body)}
+</style>
+<style>[data-section="responsible"]{
+  gap:var(--space-3);
+  box-sizing:border-box;
+}
+[data-section="responsible"] h2{
+  margin:0;
+  text-wrap:balance;
+  hyphens:none;
+}
+[data-section="responsible"] .ticks{
+  margin:0;
+  padding:0;
+  list-style:none;
+  gap:var(--space-1);
+}
+[data-section="responsible"] .ticks>li{
+  font-size:var(--fs-1);
+}
+[data-section="responsible"] .ticks>li::before{
+  margin-top:calc((var(--fs-1) * var(--lh-body) - var(--tick)) / 2);
+}
+</style>
+<style>[data-section="next"]{gap:var(--space-2);max-height:190px}
+[data-section="next"] h2{white-space:nowrap}
+[data-section="next"] .sticker{margin-left:var(--space-1)}
+[data-section="next"] .ticks{gap:var(--space-2)}
+</style>
+<style>[data-section="try"]{
+  display:grid;
+  grid-template-columns:var(--qr) minmax(0,1fr) auto;
+  gap:var(--space-4);
+  align-items:center;
+  max-height:148px;
+}
+[data-section="try"]>svg{display:block;width:var(--qr);height:var(--qr);flex:none}
+[data-section="try"] .try-main{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+[data-section="try"] .rx-lines>li{font-size:var(--fs-3)}
+[data-section="try"] .rx-lines>li:last-child{border-bottom:0}
+[data-section="try"] .try-url{font-size:var(--fs-4);font-weight:var(--fw-bold);overflow-wrap:anywhere}
+[data-section="try"] .try-team{font-size:var(--fs-1);color:var(--c-ink-muted)}
+[data-section="try"] .try-nw{white-space:nowrap}
+[data-section="try"] .mono{font-weight:var(--fw-bold)}
+[data-section="try"] .try-side{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:var(--space-2);
+  padding-right:var(--space-6);
+}
+[data-section="try"] .try-side .doodle{top:0;right:0}
+@media print{
+  [data-section="try"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="doc sheet">
+  <header class="doc-head">
+    <div class="doc-head-text">
+      <p class="doc-brand">Doctor Trevichko · <span lang="bg">Доктор Тревичко</span></p>
+      <h1 class="doc-title">A plant doctor in your pocket.</h1>
+      <p class="doc-hand">Snap it, and I’ll write the prescription.</p>
+      <p class="doc-subtitle">Installable web app (PWA) · English and Bulgarian · Light and dark theme</p>
+    </div>
+    <div class="doc-art">
+      <i class="doodle doodle-star ink-water doc-d1" aria-hidden="true"></i>
+      <div class="mascot-spot"><img class="mascot" src="assets/mascot/well.svg" alt="Doctor Trevichko: a smiling potted doctor with grass hair, daisies, a head mirror and a stethoscope"></div>
+      <i class="doodle doodle-daisy doc-d2" aria-hidden="true"></i>
+    </div>
+  </header>
+  <section data-section="problem">
+  <span class="dot-icon is-sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><path d="M12 18h.01"/></svg></span>
+  <h2 id="problem-guess">People guess what plant they have, how to save it and if it’s safe for kids and pets.</h2>
+</section>
+
+<section data-section="modes" aria-labelledby="modes-title">
+  <h2 id="modes-title">Snap it. Treat it. Gift it.</h2>
+  <div class="modes-grid">
+    <article class="card">
+      <div class="card-head">
+        <span class="dot-icon is-water"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <h3 class="card-title" id="modes-identify">Identify &amp; Care</h3>
+      </div>
+      <p class="card-text">Take 1–3 photos. You get the genus, a confidence level and a plain-language care guide.</p>
+      <p class="warning modes-warning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.5v.01"/></svg><span>Toxicity for kids and pets always comes first, as a warning.</span></p>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="dot-icon is-clay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v6a3 3 0 0 0 6 0V4"/><path d="M12 13v3a4 4 0 0 0 8 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span>
+        <h3 class="card-title" id="modes-illness">Check Illness</h3>
+      </div>
+      <p class="card-text">A plant-aware diagnosis and step-by-step, home-safe treatment, written as a doctor’s prescription. Not sure? It says: see a professional.</p>
+      <div class="modes-recover">
+        <div class="modes-row">
+          <img class="mascot" src="assets/mascot/wilted.svg" alt="Doctor Trevichko wilted">
+          <svg class="icon modes-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="m14 7 5 5-5 5"/></svg>
+          <ul class="ticks modes-ticks" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li></ul>
+          <svg class="icon modes-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="m14 7 5 5-5 5"/></svg>
+          <img class="mascot" src="assets/mascot/well.svg" alt="Doctor Trevichko well again">
+        </div>
+        <p class="label">Tick every step and the doctor recovers.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <span class="dot-icon is-pink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 7 10 4 12 3c2 1 2 4 0 6.5z"/><path d="M12 14.5c2 2.500 2 5.500 0 6.500-2-1-2-4 0-6.500z"/><path d="M9.500 12C7 10 4 10 3 12c1 2 4 2 6.500 0z"/><path d="M14.500 12c2.500-2 5.500-2 6.500 0-1 2-4 2-6.500 0z"/></svg></span>
+        <h3 class="card-title" id="modes-flower">Suggest a Flower</h3>
+      </div>
+      <p class="card-text">Text only: tell it the occasion and it suggests flowers that fit.</p>
+      <p class="sticker tilt-r modes-sticker">In Bulgarian: always an odd number, and nothing with funeral associations.</p>
+    </article>
+  </div>
+</section>
+
+<section data-section="how">
+  <h2 id="how-title">How it works: the AI has its own proxy</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 718 100" width="100%" role="img" aria-labelledby="how-d1">
+      <title id="how-d1">The web app calls the AI proxy, which calls Claude vision, the plant classifier and the usage counter.</title>
+      <defs>
+        <marker id="how-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path class="arrowhead" d="M0 0L8 4L0 8Z"/>
+        </marker>
+      </defs>
+
+      <path class="edge" d="M174 50H246" marker-end="url(#how-arrow)"/>
+      <path class="edge" d="M402 50C424 50 424 19 443 19" marker-end="url(#how-arrow)"/>
+      <path class="edge" d="M402 50H443" marker-end="url(#how-arrow)"/>
+      <path class="edge" d="M402 50C424 50 424 85 443 85" marker-end="url(#how-arrow)"/>
+
+      <g class="node is-sky">
+        <rect x="2" y="22" width="170" height="56" rx="8"/>
+        <text class="node-name" x="87" y="36">Web app</text>
+        <text class="node-sub" x="87" y="53">React + Vite PWA</text>
+        <text class="node-sub" x="87" y="67">Azure Static Web Apps</text>
+      </g>
+
+      <g class="node is-sun">
+        <rect x="250" y="22" width="150" height="56" rx="8"/>
+        <text class="node-name" x="325" y="36">AI proxy</text>
+        <text class="node-sub" x="325" y="53">Azure Function App</text>
+        <text class="node-sub" x="325" y="67">Node 20</text>
+      </g>
+
+      <g class="node is-lilac">
+        <rect x="447" y="2" width="269" height="34" rx="8"/>
+        <text class="node-name" x="581.5" y="13">Claude vision</text>
+        <text class="node-sub" x="581.5" y="27">Haiku, Sonnet or Opus (configurable)</text>
+      </g>
+      <g class="node is-mint">
+        <rect x="447" y="40" width="269" height="27" rx="8"/>
+        <text x="581.5" y="54"><tspan class="node-name">Plant classifier</tspan><tspan class="node-sub" dx="8">ViT genus hint</tspan></text>
+      </g>
+      <g class="node is-pink">
+        <rect x="447" y="71" width="269" height="27" rx="8"/>
+        <text x="581.5" y="85"><tspan class="node-name">Usage counter</tspan><tspan class="node-sub" dx="8">Azure Table Storage</tspan></text>
+      </g>
+    </svg>
+    <figcaption>The proxy is separate because Static Web Apps cut API requests at 45 seconds.</figcaption>
+  </figure>
+</section>
+
+<section data-section="responsible" class="panel tint-mint">
+  <h2 id="responsible-title">Responsible AI, built in</h2>
+  <ul class="ticks">
+    <li class="is-done">Photos discarded after processing</li>
+    <li class="is-done">Access code checked before any AI call</li>
+    <li class="is-done">Usage limit per session</li>
+    <li class="is-done">Clear error and retry states</li>
+    <li class="is-done">Non-plant photos rejected; when unsure, candidates and retake tips</li>
+  </ul>
+</section>
+
+<section data-section="next" class="panel tint-lilac" aria-labelledby="next-title">
+  <h2 id="next-title">Next: made for Bulgaria</h2>
+  <p class="sticker tilt-l">Plans, not built yet</p>
+  <ul class="ticks">
+    <li class="is-planned">Name-day and holiday flower calendar</li>
+    <li class="is-planned">Safe foraging: toxic look-alikes of wild herbs</li>
+    <li class="is-planned">Garden doctor for peppers, tomatoes and grapes</li>
+    <li class="is-planned">A wider classifier: today it knows 47 houseplants and can be wrong outside them</li>
+  </ul>
+</section>
+
+<section data-section="try" class="rx">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="328" height="328" shape-rendering="crispEdges" role="img" aria-label="QR code for https://drtrevichkopwa.z1.web.core.windows.net/"><rect width="41" height="41" fill="#ffffff"/><path fill="#000000" d="M4 4h7v1h-7zM14 4h3v1h-3zM22 4h6v1h-6zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h3v1h-3zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h2v1h-2zM18 6h1v1h-1zM23 6h4v1h-4zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM19 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h5v1h-5zM24 8h4v1h-4zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h5v1h-5zM22 9h2v1h-2zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h5v1h-5zM20 11h1v1h-1zM23 11h3v1h-3zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h2v1h-2zM21 12h4v1h-4zM26 12h3v1h-3zM30 12h5v1h-5zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h3v1h-3zM20 13h6v1h-6zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h2v1h-2zM7 14h1v1h-1zM9 14h3v1h-3zM14 14h1v1h-1zM16 14h6v1h-6zM25 14h2v1h-2zM28 14h2v1h-2zM32 14h1v1h-1zM34 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM19 15h4v1h-4zM25 15h1v1h-1zM27 15h2v1h-2zM32 15h3v1h-3zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM10 16h2v1h-2zM16 16h1v1h-1zM18 16h3v1h-3zM24 16h1v1h-1zM28 16h2v1h-2zM31 16h3v1h-3zM4 17h1v1h-1zM6 17h3v1h-3zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM27 17h1v1h-1zM30 17h1v1h-1zM33 17h4v1h-4zM4 18h4v1h-4zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h3v1h-3zM24 18h2v1h-2zM28 18h8v1h-8zM6 19h2v1h-2zM9 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM25 19h3v1h-3zM29 19h2v1h-2zM32 19h1v1h-1zM34 19h1v1h-1zM5 20h1v1h-1zM8 20h3v1h-3zM13 20h7v1h-7zM21 20h1v1h-1zM24 20h1v1h-1zM26 20h2v1h-2zM29 20h1v1h-1zM31 20h2v1h-2zM36 20h1v1h-1zM5 21h5v1h-5zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM23 21h2v1h-2zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h4v1h-4zM5 22h3v1h-3zM10 22h1v1h-1zM14 22h3v1h-3zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h5v1h-5zM34 22h2v1h-2zM4 23h2v1h-2zM8 23h1v1h-1zM12 23h2v1h-2zM15 23h3v1h-3zM20 23h1v1h-1zM23 23h4v1h-4zM29 23h8v1h-8zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h3v1h-3zM14 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM22 24h2v1h-2zM25 24h1v1h-1zM28 24h2v1h-2zM31 24h3v1h-3zM35 24h2v1h-2zM4 25h1v1h-1zM6 25h4v1h-4zM12 25h1v1h-1zM16 25h2v1h-2zM19 25h3v1h-3zM24 25h2v1h-2zM27 25h4v1h-4zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h3v1h-3zM13 26h1v1h-1zM15 26h4v1h-4zM21 26h3v1h-3zM29 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h3v1h-3zM14 27h3v1h-3zM20 27h1v1h-1zM22 27h7v1h-7zM31 27h6v1h-6zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h4v1h-4zM14 28h1v1h-1zM18 28h1v1h-1zM20 28h4v1h-4zM26 28h1v1h-1zM28 28h6v1h-6zM35 28h2v1h-2zM12 29h2v1h-2zM17 29h1v1h-1zM20 29h2v1h-2zM23 29h2v1h-2zM27 29h2v1h-2zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h2v1h-2zM20 31h4v1h-4zM27 31h2v1h-2zM32 31h5v1h-5zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM20 32h1v1h-1zM23 32h4v1h-4zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h2v1h-2zM15 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM22 33h1v1h-1zM29 33h1v1h-1zM32 33h3v1h-3zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h3v1h-3zM19 34h2v1h-2zM22 34h1v1h-1zM24 34h2v1h-2zM28 34h4v1h-4zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM17 35h3v1h-3zM25 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM15 36h2v1h-2zM18 36h2v1h-2zM21 36h2v1h-2zM26 36h6v1h-6zM35 36h1v1h-1z"/></svg>
+  <div class="try-main">
+    <div class="rx-head">
+      <span class="rx-rp" aria-hidden="true">Rp.</span>
+      <h2 id="try-title">Try it on your own plants</h2>
+    </div>
+    <ul class="rx-lines">
+      <li class="try-url key">drtrevichkopwa.z1.web.core.windows.net</li>
+      <li>Access code: <b class="mono">drtrevichko-worca</b></li>
+      <li class="try-team"><span class="try-nw">Team BD/SWD-ARC3:</span> <span class="try-nw">Gospodinov Yonko</span> · <span class="try-nw">Kristev Nikolay</span> · <span class="try-nw">Zoubev Stoyan</span></li>
+    </ul>
+  </div>
+  <div class="try-side">
+    <span class="rx-stamp">Scan &amp; try</span>
+    <span class="rx-sign">Dr. Trevichko</span>
+    <i class="doodle doodle-sparkle size-s ink-stamp" aria-hidden="true"></i>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
